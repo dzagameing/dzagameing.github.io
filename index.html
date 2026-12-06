@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DZA GAMESTOR Jailbreaker</title>
+
+<style>
+  * {
+    box-sizing: border-box;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    background: #0b0d12;
+    color: #f1f5f9;
+    font: 16px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+  }
+
+  body {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 40px 24px;
+  }
+
+  /* ================= CENTERED BIG TITLE (LOWERED) ================= */
+  #Header {
+    width: 100%;
+    max-width: 900px;
+    margin-top: 24px;
+    margin-bottom: 32px;
+  }
+
+  #Header h1 {
+    margin: 0;
+    font-size: 46px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: #ffffff;
+  }
+
+  #Header p {
+    margin: 8px 0 0;
+    font-size: 18px;
+    color: #94a3b8;
+  }
+
+  /* ================= MAIN CENTER AREA ================= */
+  #main-content {
+    width: 100%;
+    max-width: 860px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .app-view {
+    display: none;
+    width: 100%;
+  }
+
+  .app-view.selected {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+  }
+
+  #console-view > h1 {
+    display: none;
+  }
+
+  /* Status Box */
+  #msgs {
+    width: 100%;
+    font-size: 28px;
+    font-weight: 700;
+    padding: 20px 24px;
+    border-radius: 12px;
+    background: #141821;
+    border: 1px solid #232a38;
+    color: #e2e8f0;
+  }
+
+  #msgs.ok {
+    background: #11261b;
+    border-color: #22c55e;
+    color: #bbf7d0;
+  }
+
+  #msgs.bad {
+    background: #281318;
+    border-color: #ef4444;
+    color: #fecaca;
+  }
+
+  #liveLog {
+    width: 100%;
+    font: 16px/1.4 monospace;
+    color: #7dd3fc;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* Alerts & Dynamic Messages */
+  #reboot:not(:empty),
+  #verdict:not(:empty),
+  #danger:not(:empty),
+  #arm:not(:empty) {
+    width: 100%;
+    padding: 14px 18px;
+    border-radius: 10px;
+    font-size: 18px;
+    font-weight: 600;
+  }
+
+  #danger:not(:empty),
+  #reboot:not(:empty) {
+    background: #281318;
+    border: 1px solid #ef4444;
+    color: #fca5a5;
+  }
+
+  #verdict:not(:empty) {
+    background: #141821;
+    border: 1px solid #232a38;
+  }
+
+  #arm:not(:empty) {
+    background: #292011;
+    border: 1px solid #f59e0b;
+    color: #fde68a;
+  }
+
+  #vitals:not(:empty),
+  #cfg:not(:empty),
+  #tally:not(:empty),
+  #summary:not(:empty) {
+    width: 100%;
+    font-size: 15px;
+    color: #94a3b8;
+  }
+
+  #early:not(:empty) {
+    width: 100%;
+    text-align: left;
+    background: #080a0e;
+    border: 1px solid #1e2430;
+    border-radius: 8px;
+    padding: 12px;
+    font: 13px/1.4 monospace;
+    color: #94a3b8;
+    white-space: pre-wrap;
+  }
+
+  /* ================= SIMPLE CENTERED BUTTONS ================= */
+  #nav:not(:empty) {
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 6px;
+  }
+
+  #nav a {
+    display: inline-block;
+    padding: 14px 26px;
+    background: #181e29;
+    border: 2px solid #2e3748;
+    border-radius: 10px;
+    color: #f8fafc;
+    text-decoration: none;
+    font-size: 20px;
+    font-weight: 600;
+    transition: border-color 0.15s, background 0.15s;
+  }
+
+  #nav a.primary,
+  #nav a.one {
+    background: #1d4ed8;
+    border-color: #3b82f6;
+    color: #ffffff;
+  }
+
+  #nav a.one {
+    width: 100%;
+    font-size: 24px;
+    padding: 18px 28px;
+  }
+
+  #nav a.hot {
+    border-color: #f59e0b;
+    color: #fde68a;
+  }
+
+  #nav a:hover,
+  #nav a:focus {
+    outline: none;
+    border-color: #ffffff;
+    background: #2563eb;
+  }
+
+  /* ================= TABLE & LOGS (HIDDEN IN QUIET MODE) ================= */
+  #wrap {
+    width: 100%;
+    overflow-x: auto;
+    text-align: left;
+    border: 1px solid #232a38;
+    border-radius: 10px;
+    background: #141821;
+  }
+
+  table {
+    border-collapse: collapse;
+    width: 100%;
+  }
+
+  thead th {
+    background: #1a202c;
+    color: #94a3b8;
+    padding: 10px 12px;
+    font-size: 13px;
+    text-transform: uppercase;
+  }
+
+  td {
+    padding: 10px 12px;
+    border-bottom: 1px solid #1e2430;
+    vertical-align: top;
+  }
+
+  td.n { color: #64748b; width: 3em; }
+  td.k { color: #f1f5f9; font-weight: 700; width: 12em; }
+  td.k .cls { display: block; color: #64748b; font-weight: 400; font-size: 13px; }
+  td.st { font-weight: 700; width: 4.5em; }
+  td.st.PASS { color: #22c55e; }
+  td.st.FAIL { color: #ef4444; }
+  td.st.SKIP { color: #64748b; }
+  td.st.RUN  { color: #f59e0b; }
+  td.d { color: #cbd5e1; white-space: pre-wrap; word-break: break-word; }
+
+  #scr:not([hidden]) {
+    width: 100%;
+    max-width: 860px;
+    text-align: left;
+    background: #080a0e;
+    border: 1px solid #232a38;
+    border-radius: 8px;
+    padding: 12px;
+    margin-top: 16px;
+    font: 13px/1.4 monospace;
+    color: #cbd5e1;
+    white-space: pre-wrap;
+    max-height: 200px;
+    overflow-y: auto;
+  }
+
+  /* ================= MEDIUM FOOTER (RAISED HIGHER) ================= */
+  footer {
+    margin-top: 32px;
+    margin-bottom: 24px;
+    font-size: 20px;
+    font-weight: 500;
+    color: #cbd5e1;
+    letter-spacing: 0.01em;
+  }
+
+  body.quiet #wrap,
+  body.quiet #vitals,
+  body.quiet #cfg,
+  body.quiet #tally,
+  body.quiet #nav a.extra {
+    display: none;
+  }
+</style>
+</head>
+<body class="quiet">
+
+  <div id="Header">
+    <h1>DZA GAMESTOR Central Lippo Cikarang</h1>
+	<h1>0878-7884-4020</h1>
+    <p>PlayStation 4 WebKit &amp; Kernel Exploit Host 9.00-14.02</p>
+  </div>
+
+  <div id="main-content">
+    <div id="console-view" class="app-view selected">
+      <h1>Wobkot</h1>
+      <div id="reboot"></div>
+      <div id="verdict"></div>
+      <div id="danger"></div>
+      <div id="msgs">Starting WebKit...</div>
+      <div id="liveLog" role="status" aria-live="polite">Starting WebKit...</div>
+      <div id="vitals"></div>
+      <div id="cfg"></div>
+      <pre id="early"></pre>
+      <div id="nav"></div>
+      <div hidden id="arm"></div>
+      <div id="wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>test</th>
+              <th>st</th>
+              <th>result</th>
+            </tr>
+          </thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+      <div id="tally"></div>
+      <div id="summary"></div>
+    </div>
+  </div>
+
+  <pre id="scr" aria-label="Host log" hidden></pre>
+  <div id="console" hidden></div>
+
+  <footer>Edit by: IBNU HIBAN</footer>
+
+  <script src="src/main.js" defer></script>
+</body>
+</html>
