@@ -1,0 +1,23 @@
+CACHE MANIFEST 
+
+CACHE: 
+index.html
+cache.html
+Cache.manifest
+src/PS4/afterglow.js
+src/PS4/impl.js
+src/PS4/payload.bin
+src/kernel.js
+src/lapse.js
+src/main.js
+src/misc.js
+src/thread.js
+src/userland.js
+src/worker.js
+NETWORK: 
+* 
+
+SETTINGS:  
+prefer-online:  
+
+# 2027-12.7 12:00:00

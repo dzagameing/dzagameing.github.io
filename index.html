@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html>
+<html manifest="Cache.manifest">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>DZA GAMESTORE Jailbreaker</title>
+<title>DZA GAMESTOR Jailbreaker</title>
 
 <style>
   * {
@@ -281,13 +281,16 @@
     display: none;
   }
 </style>
+<script>
+if (window.applicationCache.status=='0'){window.location.replace("cache.html");}
+</script>
 </head>
+
 <body class="quiet">
 
   <div id="Header">
-    <h1>DZA GAMESTORE</h1> 
-	<h3> Central Lippo Cikarang</h3>
-	<h3>0878-7884-4020</h3>
+    <h1>DZA GAMESTOR Central Lippo Cikarang</h1>
+	<h1>0878-7884-4020</h1>
     <p>PlayStation 4 WebKit &amp; Kernel Exploit Host 9.00-14.02</p>
   </div>
 
@@ -297,8 +300,8 @@
       <div id="reboot"></div>
       <div id="verdict"></div>
       <div id="danger"></div>
-      <div id="msgs">Memulai WebKit...</div>
-      <div id="liveLog" role="status" aria-live="polite">Memulai WebKit...</div>
+      <div id="msgs">Starting WebKit...</div>
+      <div id="liveLog" role="status" aria-live="polite">Starting WebKit...</div>
       <div id="vitals"></div>
       <div id="cfg"></div>
       <pre id="early"></pre>
